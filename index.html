@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Shop User Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff0050 0%, #ff4081 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff0050 0%, #ff4081 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .profile-content {
+            padding: 30px 25px 25px;
+        }
+        
+        .user-info {
+            margin-bottom: 25px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .label {
+            color: #666;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .value {
+            font-weight: 600;
+            font-size: 15px;
+            color: #222;
+        }
+        
+        .username {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ff0050;
+        }
+        
+        .phone {
+            color: #555;
+            font-weight: 600;
+        }
+        
+        .stars {
+            color: #ffcc00;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+        
+        .reputation {
+            color: #4CAF50;
+            font-weight: 700;
+        }
+        
+        .balance {
+            color: #2196F3;
+            font-weight: 700;
+        }
+        
+        .revenue {
+            color: #9C27B0;
+            font-weight: 700;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .recharge {
+            background: linear-gradient(to right, #ff0050, #ff4081);
+            color: white;
+        }
+        
+        .withdraw {
+            background-color: #f5f5f5;
+            color: #333;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .menu-section {
+            margin-top: 25px;
+        }
+        
+        .menu-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 15px;
+            padding-left: 5px;
+        }
+        
+        .menu-items {
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-item:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .menu-item i {
+            color: #ff0050;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            margin-right: 12px;
+        }
+        
+        .menu-text {
+            flex: 1;
+            font-weight: 500;
+        }
+        
+        .menu-arrow {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 13px;
+            border-top: 1px solid #f0f0f0;
+            margin-top: 20px;
+        }
+        
+        .tiktok-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            color: #ff0050;
+            font-weight: 700;
+        }
+        
+        .tiktok-icon {
+            font-size: 20px;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            .profile-content {
+                padding: 25px 20px 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>TikTok Shop User</h1>
+        </div>
+        
+        <div class="profile-content">
+            <div class="user-info">
+                <div class="info-row">
+                    <div class="label">Username</div>
+                    <div class="value username">MARYAM999</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="label">Phone</div>
+                    <div class="value phone">07039429607</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="label">ID</div>
+                    <div class="value">2003012199</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="label">Qualification</div>
+                    <div class="value">
+                        <span class="stars">★★☆☆☆</span>
+                    </div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="label">Reputation</div>
+                    <div class="value reputation">100</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="label">Balance</div>
+                    <div class="value balance">1000</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="label">Total Revenue</div>
+                    <div class="value revenue">0</div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn recharge">
+                    <i class="fas fa-plus-circle"></i>
+                    RECHARGE
+                </button>
+                <button class="btn withdraw">
+                    <i class="fas fa-money-bill-wave"></i>
+                    WITHDRAW
+                </button>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-title">Account Settings</div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <i class="fas fa-link"></i>
+                        <span class="menu-text">Binding Information</span>
+                        <span class="menu-arrow"><i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="menu-item">
+                        <i class="fas fa-bell"></i>
+                        <span class="menu-text">Message Notifications</span>
+                        <span class="menu-arrow"><i class="fas fa-chevron-right"></i></span>
+                    </div>
+                    <div class="menu-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span class="menu-text">FAQ</span>
+                        <span class="menu-arrow"><i class="fas fa-chevron-right"></i></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <div class="tiktok-logo">
+                    <i class="fab fa-tiktok tiktok-icon"></i>
+                    <span>TikTok Shop</span>
+                </div>
+                <p>User Profile Management System</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity to buttons
+        document.querySelector('.recharge').addEventListener('click', function() {
+            alert('Recharge functionality would open here!');
+        });
+        
+        document.querySelector('.withdraw').addEventListener('click', function() {
+            alert('Withdrawal functionality would open here!');
+        });
+        
+        // Add interactivity to menu items
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const menuText = this.querySelector('.menu-text').textContent;
+                alert(`Opening: ${menuText}`);
+            });
+        });
+        
+        // Add a simple animation to the profile card on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
